@@ -1,0 +1,23 @@
+{
+  "files": {
+    "narration/bn/ch01-1": "/audio/narration/bn/ch01-1.mp3",
+    "narration/bn/ch01-2": "/audio/narration/bn/ch01-2.mp3",
+    "narration/bn/ch01-3": "/audio/narration/bn/ch01-3.mp3",
+    "narration/bn/ch02": "/audio/narration/bn/ch02.mp3",
+    "narration/bn/ch03": "/audio/narration/bn/ch03.mp3",
+    "narration/bn/ch04": "/audio/narration/bn/ch04.mp3",
+    "narration/bn/ch05": "/audio/narration/bn/ch05.mp3",
+    "narration/bn/ch06": "/audio/narration/bn/ch06.mp3",
+    "narration/bn/opening": "/audio/narration/bn/opening.mp3",
+    "narration/en/ch01-1": "/audio/narration/en/ch01-1.mp3",
+    "narration/en/ch01-2": "/audio/narration/en/ch01-2.mp3",
+    "narration/en/ch01-3": "/audio/narration/en/ch01-3.mp3",
+    "narration/en/ch02": "/audio/narration/en/ch02.mp3",
+    "narration/en/ch03": "/audio/narration/en/ch03.mp3",
+    "narration/en/ch04": "/audio/narration/en/ch04.mp3",
+    "narration/en/ch05": "/audio/narration/en/ch05.mp3",
+    "narration/en/ch06": "/audio/narration/en/ch06.mp3",
+    "narration/en/opening": "/audio/narration/en/opening.mp3"
+  },
+  "scannedAt": 1796386871994
+}

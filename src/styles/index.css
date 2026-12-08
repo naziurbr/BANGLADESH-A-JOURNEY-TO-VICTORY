@@ -1,0 +1,284 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-void: #0f100f;
+  --bg-deep: #080909;
+  --bg-paper: #f4f0e8;
+  --bengal-green: #006a4e;
+  --bengal-red: #f42a41;
+  --bengal-muted: #243c32;
+  --ink-primary: #f5f5f0;
+  --ink-secondary: #a5a5a0;
+  --ink-dark: #151614;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-deep);
+    color: var(--ink-primary);
+    font-family: 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: auto;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-deep);
+    color: var(--ink-primary);
+    overflow-x: clip;
+    min-height: 100vh;
+    min-height: 100dvh;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  html[lang='bn'] body {
+    font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'Inter', sans-serif;
+    line-height: 1.75;
+  }
+
+  ::selection {
+    background: rgba(244, 42, 65, 0.35);
+    color: #f5f5f0;
+  }
+
+  :focus-visible {
+    outline: 2px solid #f42a41;
+    outline-offset: 2px;
+  }
+}
+
+/* Custom desktop cursor */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active [role='button'] {
+    cursor: none !important;
+  }
+}
+
+/* Dark textured charcoal editorial backdrop for supporting pages */
+.charcoal-paper {
+  background-color: #111211;
+  background-image:
+    radial-gradient(ellipse at 78% 12%, rgba(244, 42, 65, 0.055), transparent 45%),
+    radial-gradient(ellipse at 14% 80%, rgba(0, 106, 78, 0.05), transparent 50%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Subtle documentary film grain overlay */
+.film-grain {
+  position: fixed;
+  inset: -40%;
+  width: 180%;
+  height: 180%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  animation: grainShift 0.9s steps(3) infinite;
+}
+
+@keyframes grainShift {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(-2%, 2%); }
+  66% { transform: translate(2%, -1.5%); }
+  100% { transform: translate(-1%, -2%); }
+}
+
+/* Raw painted brush underline accent */
+.brush-underline {
+  position: relative;
+  display: inline-block;
+}
+.brush-underline::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  right: -6px;
+  bottom: -6px;
+  height: 7px;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 12' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 8 Q52 2 108 6 T198 4 L196 10 Q120 11 4 11 Z' fill='%23F42A41' opacity='0.82'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  pointer-events: none;
+}
+
+/* Signature concentric red target dot pulse */
+@keyframes targetRipple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.target-ripple {
+  animation: targetRipple 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Gentle foreground foliage sway */
+@keyframes leafSwayLeft {
+  0%, 100% { transform: rotate(0deg) translate3d(0, 0, 0); }
+  50% { transform: rotate(1.1deg) translate3d(4px, 3px, 0); }
+}
+
+@keyframes leafSwayRight {
+  0%, 100% { transform: rotate(0deg) translate3d(0, 0, 0); }
+  50% { transform: rotate(-1.2deg) translate3d(-5px, 2px, 0); }
+}
+
+.leaf-sway-left {
+  transform-origin: top left;
+  animation: leafSwayLeft 9.5s ease-in-out infinite;
+}
+
+.leaf-sway-right {
+  transform-origin: top right;
+  animation: leafSwayRight 11s ease-in-out infinite;
+}
+
+@keyframes reedSway {
+  0%, 100% { transform: skewX(0deg); }
+  50% { transform: skewX(1.6deg); }
+}
+
+.reed-sway {
+  transform-origin: bottom center;
+  animation: reedSway 7.5s ease-in-out infinite;
+}
+
+/* Minimal sound equalizer bars */
+@keyframes eqBar {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+.eq-bar-1 { transform-origin: bottom; animation: eqBar 0.9s ease-in-out infinite; }
+.eq-bar-2 { transform-origin: bottom; animation: eqBar 0.7s ease-in-out 0.18s infinite; }
+.eq-bar-3 { transform-origin: bottom; animation: eqBar 1.05s ease-in-out 0.36s infinite; }
+
+/* Candle / prodip flame flicker */
+@keyframes flameFlicker {
+  0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.95; }
+  35% { transform: scale(1.07, 1.12) rotate(1.5deg); opacity: 1; }
+  70% { transform: scale(0.95, 1.03) rotate(-1.2deg); opacity: 0.88; }
+}
+
+.flame-flicker {
+  animation: flameFlicker 2.4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+/* CSS fallback waving flag when WebGL unavailable */
+@keyframes flagWaveFallback {
+  0%, 100% {
+    transform: perspective(700px) rotateY(-8deg) skewY(-1deg) scaleX(1);
+  }
+  50% {
+    transform: perspective(700px) rotateY(7deg) skewY(1.2deg) scaleX(0.975);
+  }
+}
+
+.flag-css-wave {
+  animation: flagWaveFallback 4.8s ease-in-out infinite;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+}
+
+/* Frameless archival plate styling (sepia + red hover mood) */
+.archival-plate {
+  filter: grayscale(78%) sepia(28%) contrast(1.08) brightness(0.88);
+  transition: filter 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .archival-plate,
+.archival-plate:hover {
+  filter: grayscale(0%) sepia(6%) contrast(1.04) brightness(1);
+}
+
+/* Sharp scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0c0b;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 42, 65, 0.45);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 42, 65, 0.85);
+}
+
+/* Beat caption reveal */
+@keyframes beatTextIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.beat-text-in {
+  animation: beatTextIn 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .film-grain,
+  .target-ripple,
+  .leaf-sway-left,
+  .leaf-sway-right,
+  .reed-sway,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3,
+  .flame-flicker,
+  .flag-css-wave,
+  .beat-text-in {
+    animation: none !important;
+  }
+}
+
+.font-bn {
+  font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.font-display-en {
+  font-family: 'Manrope', 'Inter', sans-serif;
+}
+
+/* Preserve continuous Bengali matra ligatures & crisp display typography in Bangla mode */
+html[lang='bn'] .font-display-en,
+html[lang='bn'] .font-display {
+  font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+html[lang='bn'] [class*='tracking-['],
+html[lang='bn'] .tracking-widest,
+html[lang='bn'] .tracking-wider {
+  letter-spacing: 0.02em;
+}
